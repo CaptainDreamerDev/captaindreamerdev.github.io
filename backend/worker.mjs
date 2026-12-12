@@ -1,0 +1,11 @@
+const OWNER='CaptainDreamerDev',ORIGIN='https://captaindreamerdev.github.io',API='https://api.github.com/users/'+OWNER;
+const exclude=new Set([OWNER.toLowerCase(),'captaindreamerdev.github.io']);
+function response(data,status=200,cache='no-store'){return new Response(JSON.stringify(data),{status,headers:{'content-type':'application/json; charset=utf-8','access-control-allow-origin':ORIGIN,'access-control-allow-methods':'GET, OPTIONS','cache-control':cache,'x-content-type-options':'nosniff'}})}
+async function get(url){const r=await fetch(url,{headers:{'User-Agent':'CaptainDreamer-Portfolio','Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('GitHub unavailable');return r.json()}
+export default {async fetch(request,env,ctx){const url=new URL(request.url);if(url.pathname!=='/api/portfolio')return response({error:'Not found'},404);if(request.method==='OPTIONS')return response({});if(request.method!=='GET')return response({error:'Method not allowed'},405);
+const key=new Request(url.origin+'/api/portfolio');const cache=caches.default;const old=await cache.match(key);if(old)return old;
+try{const all=[];for(let p=1;p<=10;p++){const data=await get(API+'/repos?per_page=100&type=owner&sort=updated&page='+p);if(!Array.isArray(data))throw Error('Invalid data');all.push(...data);if(data.length<100)break;if(p===10)throw Error('Repository limit reached')}
+const repos=all.filter(r=>!r.archived&&!r.private&&!r.fork&&!exclude.has(r.name.toLowerCase())).map(({name,description,language,stargazers_count,pushed_at,updated_at})=>({name,description,language,stargazers_count,pushed_at,updated_at}));
+let events=[],activityOk=true;try{const ev=await get(API+'/events/public?per_page=20');events=ev.filter(e=>repos.some(r=>e.repo?.name?.toLowerCase()===OWNER.toLowerCase()+'/'+r.name.toLowerCase())).map(({type,repo,created_at})=>({type,repo:{name:repo.name},created_at}))}catch{activityOk=false}
+const result=response({repos,events,activityOk,fetchedAt:new Date().toISOString()},200,'public, max-age=120');ctx.waitUntil(cache.put(key,result.clone()).catch(()=>{}));return result
+}catch{return response({error:'Public data temporarily unavailable'},503)}}};
