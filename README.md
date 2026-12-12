@@ -1,31 +1,20 @@
-# Captain Dreamer — Mission Control V05
+# Captain Dreamer — Work & Notes
 
-Responsive portfolio with a celestial navigation identity, motion controls, live public GitHub repository data, repository search/filter/sort, a read-only developer console, and public activity.
+A personal developer portfolio with responsive layouts, dark/light appearance, accessible motion controls, project notes, a local-only file inspector, and a live public GitHub development journal.
+
+## Features
+
+- Inspect local file names, MIME types and sizes without uploading or reading file contents.
+- Search, sort, copy names and copy visible file lists; sample data and reset included.
+- Retrieve recent public website commits and other public non-archived repositories; show cached data when the API is unavailable.
+- Respect reduced-motion preferences and save theme/motion preferences locally.
 
 ## Architecture
 
-- GitHub Pages: HTML, CSS and JavaScript frontend.
-- GitHub REST API: live public repository data, no credentials in the browser.
-- Optional Cloudflare Worker: fixed read-only API route, filtered public data, two-minute edge caching, origin-specific CORS and upstream error handling.
-- Local storage: recent public-data cache and motion preference. No server database, login, visitor tracking or contact collection.
+The active frontend is self-contained in `index.html` (HTML, CSS, JavaScript), hosted on GitHub Pages. GitHub REST API provides public repository and commit data. `app.js` is retained from an older version and is not loaded by the current page.
 
-## Deployment
+The optional Cloudflare Worker in `backend/` provides a read-only public repository endpoint. To use it, deploy with `npx wrangler login` and `npx wrangler deploy` in the backend directory, then set `apiBase` in `config.json` to its HTTPS workers.dev origin. The frontend falls back to GitHub directly. Commit history uses the GitHub API. The Worker is not deployed by GitHub Pages. No database, authentication, visitor tracking or file uploads are configured.
 
-GitHub Pages serves the root of main. The website works with GitHub's public API without additional setup. Archived projects, forks and profile/portfolio infrastructure are excluded from the project list. An empty project list is a valid result.
+## Preview and testing
 
-To deploy the optional backend:
-1. Install Node.js and open a terminal in the backend directory of a local clone.
-2. Run `npx wrangler login` and authorize your Cloudflare account.
-3. Run `npx wrangler deploy`. This creates a Worker on your account.
-4. Copy its HTTPS workers.dev origin into the root config.json apiBase field (without path).
-5. Commit that change and test the site. The frontend falls back to the public GitHub API if the Worker is unavailable.
-
-The Worker is not deployed automatically by GitHub Pages. Public GitHub API requests are rate-limited; the dashboard handles failures and labels cached data. No secrets should be committed.
-
-## Local preview
-
-Run `python -m http.server 8000` from the repository root, then visit http://localhost:8000. The optional Worker is configured for the published site origin; local preview can use the direct GitHub API.
-
-## Status
-
-Frontend source published; Worker source prepared for separate deployment. Browser and cloud runtime testing are still required.
+Run `python -m http.server 8000` from the repository root and open http://localhost:8000. JavaScript syntax, element references, and simulated DOM tests for search, sorting, file selection, copy, reset, theme switching and public API rendering have passed. Actual browser rendering, live API calls from the published page and Worker deployment still require verification.
