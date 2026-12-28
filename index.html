@@ -298,11 +298,103 @@ header{border:0;background:var(--nav)}.brandmark{color:var(--orange)}.brand,.nav
 @keyframes octoWave{50%{transform:rotate(-12deg)}}
 @keyframes octoToast{0%,40%,100%{transform:none}62%,78%{transform:rotate(11deg) translateY(-3px)}}
 @keyframes octoSteam{from{stroke-dashoffset:0;opacity:0}25%,65%{opacity:.78}to{stroke-dashoffset:-115;opacity:0;transform:translateY(-21px)}}
+</style><style>
+/* Café daylight and evening */
+:root{--latte:#ffd99a;--glimmer:#e5ff83;--gridink:#b8dfac0d;--cafehalo:#f5973530;--tile:#25573b}
+[data-theme=light]{--glimmer:#ee7d15;--gridink:#bd6c1911;--cafehalo:#ffb4414f;--tile:#f9d69e}
+body{transition:color .45s,background-color .45s}
+header{box-shadow:0 1px 0 var(--gridink)}
+.progress{height:3px;background:repeating-linear-gradient(90deg,#ed6926 0 14px,#f9ad42 14px 28px)}
+.brandmark{animation:cafeStar 7s ease-in-out infinite}
+@keyframes cafeStar{30%,100%{transform:rotate(180deg)}}
+#theme{position:relative;overflow:hidden;width:55px;border-radius:30px;background:#254f38;color:#ffe9b3;transition:background .45s}
+#theme svg{position:absolute;width:19px;left:7px;transition:transform .62s,opacity .4s}
+#theme .moon{transform:translateX(22px) rotate(20deg)}
+[data-theme=light] #theme{background:#ffda91;color:#8d3706;border-color:#e2b473}
+[data-theme=light] #theme .moon{opacity:0;transform:translateX(45px) rotate(160deg)}
+[data-theme=dark] #theme .day{opacity:0;transform:translateX(-28px) rotate(-130deg)}
+.navlinks a:after,.navlinks a[aria-current]:after{content:"";position:absolute;bottom:3px;left:0;right:0;border-radius:100%;height:3px;background:var(--orange);scale:0 1;transform-origin:left;transition:scale .35s}
+.navlinks a:is(:hover,[aria-current],:focus-visible):after{scale:1}
+.navlinks.open{animation:cafeIn .3s both}
+.btn:hover,.icon-btn:hover{box-shadow:0 6px 0 #95451729}
+.btn:active,#theme:active{transform:translateY(2px) scale(.96);box-shadow:none}
+.hero:before{content:"";position:absolute;inset:0 calc((100% - 100vw)/2);background:radial-gradient(ellipse 45% 72% at 77% 53%,var(--cafehalo),transparent),linear-gradient(170deg,transparent 75%,var(--gridink));z-index:-2}
+.hanging{position:absolute;right:-3%;top:-9px;width:clamp(90px,10vw,148px);transform-origin:50% 0;animation:pendant 6s ease-in-out infinite alternate;pointer-events:none;z-index:1}
+@keyframes pendant{from{rotate:5deg}to{rotate:-6deg}}
+.fireflies{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.fireflies i{position:absolute;display:block;width:5px;aspect-ratio:1;border-radius:50%;background:var(--glimmer);animation:glowBug 7s ease-in-out infinite alternate;box-shadow:0 0 12px 2px var(--glimmer)}
+[data-theme=light] .fireflies{opacity:.5}
+@keyframes glowBug{0%{opacity:.05;transform:translate(0,35px) scale(.6)}42%{opacity:.92;transform:translate(22px,-10px)}100%{opacity:.2;transform:translate(-38px,-55px) scale(.4)}}
+[data-theme=dark] .studio{filter:drop-shadow(0 0 38px #ffc26024)}
+[data-theme=dark] .oVapor{stroke:#ffdaa0}
+.belt:hover>div{animation-play-state:paused}
+.section-head p,.focus p,.repo-row p,.log-row a{font-size:14px}
+.section-head>div>.label,#about>div>.label,#contact>div>.label{display:inline-flex;align-items:center;gap:9px;font:700 12px var(--sans);letter-spacing:.1em}
+.section-head>div>.label:before,#about>div>.label:before,#contact>div>.label:before{content:'✿';font-size:22px;line-height:1;color:var(--orange);animation:cafeStar 8s ease-in-out infinite}
+.motion .seen h2,.motion .seen .feature-info>h3,.motion .trainer.seen h3{animation:cafeIn .72s .08s both}
+@keyframes cafeIn{from{opacity:0;transform:translateY(20px) rotate(-2deg);clip-path:inset(0 0 80%)}to{opacity:1;transform:none;clip-path:inset(-12%)}}
+.tag{font-size:11px;border-radius:16px;transition:background-color .35s,translate .35s}
+.motion .seen .tag,.motion details[open]>div,.motion .log-row,.motion .repo-row,.motion .file-row,.motion #quick-dialog[open]{animation:cafePop .45s var(--lag,0s) backwards}
+@keyframes cafePop{from{opacity:0;transform:translateY(13px) scale(.96)}}
+.tag:hover{translate:0 -3px;background:var(--raised);color:var(--text)}
+.feature-info .tag:hover{background:#215e38}
+.feature-info,.trainer,.contact{background-image:linear-gradient(90deg,var(--gridink) 1px,transparent 1px),linear-gradient(var(--gridink) 1px,transparent 1px);background-size:23px 23px}
+.feature-info{--gridink:#ffebb40c}
+.website-row .poster{background-color:var(--poster,#315332);background-image:radial-gradient(#fff3cc30 1px,transparent 1px);background-size:11px 11px}
+.website-row:nth-of-type(2) .poster{--poster:#165353}
+.website-row:nth-of-type(3) .poster{--poster:#923e28}
+.website-row:nth-of-type(4) .poster{--poster:#5f4835}
+.website-row:nth-of-type(5) .poster{--poster:#473a25}
+.website-row:nth-of-type(6) .poster{--poster:#873c36}
+.website-row:nth-of-type(7) .poster{--poster:#34355c}
+.poster svg{transition:scale .5s,transform .32s ease-out}
+.website-row:is(:hover,:focus-within) .poster svg{scale:1.075}
+.poster:after{content:'✦';position:absolute;right:6%;top:14%;font-size:29px;color:#ffd188;animation:glint 4s infinite}
+.website-row .btn{background:var(--text);color:var(--bg)}
+.website-row .btn:hover{background:var(--orange);color:#10291e}
+.website-row h3,.notes-list summary strong{transition:color .32s,translate .32s}
+.website-row:hover h3{color:var(--accent)}
+.notes-list details{padding-inline:12px;transition:background .4s,border-radius .4s}
+.notes-list details:is(:hover,[open]){background:var(--panel);border-radius:16px}
+.notes-list summary:after{border-radius:50%;background:var(--raised);line-height:30px;width:30px}
+.journal{gap:22px}
+.journal>div,.focus>div{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2vw,28px)}
+.journal h3{margin:0;font-size:23px}
+.journal>div{position:relative;border-top:6px solid var(--orange)}
+.journal>div:nth-child(2){border-top-color:#739747}
+.log-row,.repo-row{transition:background .3s,padding-left .3s}
+.log-row:hover,.repo-row:hover{padding-left:7px;background:var(--raised)}
+.repo-row a,.text-btn{transition:color .3s}
+.focus>div{position:relative;padding:15px;border-radius:15px;transition:translate .36s,rotate .36s}
+.focus strong{font-size:15px}
+.focus>div:hover{translate:0 -6px;rotate:-2deg}
+.focus>div:nth-child(2):hover{rotate:2deg}
+.focus svg{display:block;width:56px;height:52px;margin:4px 0 14px;background:#ffdd9e;border-radius:50%;padding:5px;animation:noteFloat 3.3s var(--lag,0s) ease-in-out infinite alternate}
+@keyframes noteFloat{from{translate:0 3px;rotate:-6deg}to{translate:0 -4px;rotate:6deg}}
+#consoleCD svg{width:clamp(110px,13vw,175px)}
+#contact{margin:48px 0 34px;position:relative;align-items:center;padding:clamp(24px,4vw,61px);border-radius:30px;background-color:#123922;--text:#fff2d4;--muted:#dfebc8;--accent:#ffad69;--bg:#143822;--line:#95bda1;--gridink:#fff0c80d;color:var(--text);overflow:hidden}
+#contact h2{font-size:clamp(36px,5vw,70px)}
+#contact .btn:not(.primary){color:#fff3d3;background:#204b33}
+#contact .actions{gap:9px}
+.post{width:15%;min-width:96px;max-width:190px;flex-shrink:0;animation:noteFloat 3.4s ease-in-out infinite alternate}
+.letter{animation:mailPeek 4s ease-in-out infinite}
+@keyframes mailPeek{0%,100%{transform:translateY(28px) rotate(2deg)}50%{transform:translateY(-11px)}}
+.garland{margin-bottom:22px}
+.no-motion .poster svg{transform:none!important}
+@media(max-width:1000px){.focus{grid-template-columns:1fr}.focus svg{float:left;margin:0 18px 6px 0}.post{display:none}.hanging{right:-2%;width:90px}}
+@media(max-width:760px){.hanging{right:-4%;width:min(16vw,80px)}.hero:before{background:radial-gradient(ellipse at 51% 79%,var(--cafehalo),transparent 55%)}#contact{flex-direction:column;align-items:flex-start}#contact h2{max-width:78%}.post{display:block;position:absolute;right:4%;top:18px;width:22%;min-width:62px}.journal{grid-template-columns:1fr}.notes-list details{padding-inline:6px}.studio{margin-top:14px}.section-head p{max-width:96%}}
+@media(max-width:480px){#theme{width:40px}#theme svg{left:4px;width:16px}#theme .moon{transform:translateX(15px)}.hero h1{font-size:18vw}.hanging{top:-4px;width:14vw}.hero{padding-top:64px}#contact .btn{padding:10px;font-size:12px}.focus p{font-size:13px}.log-row{grid-template-columns:65px 1fr}}
 </style></head><body>
 <a href="#main" class="skip">Skip to content</a><div class="progress" id="progress" aria-hidden="true"></div>
-<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#home"><span class="brandmark" aria-hidden="true">✦</span>Captain Dreamer</a><div class="navlinks" id="nav"><a href="#work">Work</a><a href="#tools">Tools</a><a href="#lab">Lab</a><a href="#journal">Updates</a><a href="#about">About</a><a href="#contact">Contact</a></div><div class="nav-end"><button class="icon-btn" id="theme" type="button" aria-label="Switch to light theme" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button class="btn small menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><a class="btn small github-link" href="https://github.com/CaptainDreamerDev">GitHub ↗</a></div></nav></header>
+<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#home"><span class="brandmark" aria-hidden="true">✦</span>Captain Dreamer</a><div class="navlinks" id="nav"><a href="#work">Work</a><a href="#tools">Tools</a><a href="#lab">Lab</a><a href="#journal">Updates</a><a href="#about">About</a><a href="#contact">Contact</a></div><div class="nav-end"><button class="icon-btn" id="theme" type="button" aria-label="Switch to light theme" title="Day / Night"><svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M10 2A10 10 0 1022 15A10 10 0 0110 2Z"/></svg><svg class="day" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button class="btn small menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><a class="btn small github-link" href="https://github.com/CaptainDreamerDev">GitHub ↗</a></div></nav></header>
 <main class="wrap" id="main"><section id="home" class="hero">
-<div class="identity-block">
+<svg class="hanging" viewBox="0 0 175 249" aria-hidden="true" fill="none" stroke="#214c2b" stroke-width="3" stroke-linecap="round">
+<defs><path id="sprig" d="M0 0Q-22-10-14-34Q-1-55 11-57Q27-15 0 0Z" stroke-width="1.5"/></defs>
+<path d="M85 -8L49 103H123L85-8V92" stroke="var(--muted)"/>
+<path d="M45 100H127L114 144Q85 157 58 144Z" fill="#f47b31"/><path d="M60 119H113" stroke="#ffbd63" stroke-dasharray="4 7" stroke-width="6"/>
+<rect x="40" y="93" width="92" height="15" rx="5" fill="#ff9e4c"/>
+<path d="M85 91Q34 49 33 133T17 202M87 96Q161 47 145 167M84 93Q54 103 84 163T69 232"/>
+<g transform="translate(85 94) rotate(-36) scale(1)"><use href="#sprig" fill="#285634"/><path d="M0 0L7-41" stroke="#a4b554" stroke-width="2"/></g><g transform="translate(88 94) rotate(29) scale(0.93)"><use href="#sprig" fill="#557b30"/><path d="M0 0L7-41" stroke="#a4b554" stroke-width="2"/></g><g transform="translate(70 86) rotate(-79) scale(0.77)"><use href="#sprig" fill="#437538"/><path d="M0 0L7-41" stroke="#a4b554" stroke-width="2"/></g><g transform="translate(103 84) rotate(64) scale(0.83)"><use href="#sprig" fill="#285634"/><path d="M0 0L7-41" stroke="#a4b554" stroke-width="2"/></g><g transform="translate(42 91) rotate(-117) scale(0.72)"><use href="#sprig" fill="#557b30"/><path d="M0 0L7-41" stroke="#a4b554" stroke-width="2"/></g><g transform="translate(34 119) rotate(155) scale(0.63)"><use href="#sprig" fill="#437538"/><path d="M0 0L7-41" stroke="#a4b554" stroke-width="2"/></g><g transform="translate(33 139) rotate(-151) scale(0.62)"><use href="#sprig" fill="#285634"/><path d="M0 0L7-41" stroke="#a4b554" stroke-width="2"/></g><g transform="translate(30 166) rotate(151) scale(0.48)"><use href="#sprig" fill="#557b30"/><path d="M0 0L7-41" stroke="#a4b554" stroke-width="2"/></g><g transform="translate(22 188) rotate(-150) scale(0.45)"><use href="#sprig" fill="#437538"/><path d="M0 0L7-41" stroke="#a4b554" stroke-width="2"/></g><g transform="translate(81 100) rotate(150) scale(0.64)"><use href="#sprig" fill="#285634"/><path d="M0 0L7-41" stroke="#a4b554" stroke-width="2"/></g><g transform="translate(76 130) rotate(-137) scale(0.51)"><use href="#sprig" fill="#557b30"/><path d="M0 0L7-41" stroke="#a4b554" stroke-width="2"/></g><g transform="translate(83 158) rotate(154) scale(0.59)"><use href="#sprig" fill="#437538"/><path d="M0 0L7-41" stroke="#a4b554" stroke-width="2"/></g><g transform="translate(89 189) rotate(-146) scale(0.5)"><use href="#sprig" fill="#285634"/><path d="M0 0L7-41" stroke="#a4b554" stroke-width="2"/></g><g transform="translate(76 216) rotate(176) scale(0.44)"><use href="#sprig" fill="#557b30"/><path d="M0 0L7-41" stroke="#a4b554" stroke-width="2"/></g><g transform="translate(140 92) rotate(115) scale(0.71)"><use href="#sprig" fill="#437538"/><path d="M0 0L7-41" stroke="#a4b554" stroke-width="2"/></g><g transform="translate(147 118) rotate(212) scale(0.62)"><use href="#sprig" fill="#285634"/><path d="M0 0L7-41" stroke="#a4b554" stroke-width="2"/></g><g transform="translate(149 146) rotate(150) scale(0.52)"><use href="#sprig" fill="#557b30"/><path d="M0 0L7-41" stroke="#a4b554" stroke-width="2"/></g></svg><div class="fireflies" aria-hidden="true"><i style="left:8%;top:13%;animation-delay:-0s"></i><i style="left:39%;top:60%;animation-delay:-0.68s"></i><i style="left:70%;top:12%;animation-delay:-1.36s"></i><i style="left:3%;top:59%;animation-delay:-2.04s"></i><i style="left:34%;top:11%;animation-delay:-2.72s"></i><i style="left:65%;top:58%;animation-delay:-3.4000000000000004s"></i><i style="left:96%;top:10%;animation-delay:-4.08s"></i><i style="left:29%;top:57%;animation-delay:-4.760000000000001s"></i><i style="left:60%;top:9%;animation-delay:-5.44s"></i><i style="left:91%;top:56%;animation-delay:-6.12s"></i><i style="left:24%;top:8%;animation-delay:-6.800000000000001s"></i><i style="left:55%;top:55%;animation-delay:-7.48s"></i><i style="left:86%;top:7%;animation-delay:-8.16s"></i><i style="left:19%;top:54%;animation-delay:-8.84s"></i><i style="left:50%;top:6%;animation-delay:-9.520000000000001s"></i><i style="left:81%;top:53%;animation-delay:-10.200000000000001s"></i><i style="left:14%;top:5%;animation-delay:-10.88s"></i><i style="left:45%;top:52%;animation-delay:-11.56s"></i><i style="left:76%;top:4%;animation-delay:-12.24s"></i><i style="left:9%;top:51%;animation-delay:-12.920000000000002s"></i><i style="left:40%;top:3%;animation-delay:-13.600000000000001s"></i></div><div class="identity-block">
 
 <h1><span>Captain</span> <em>Dreamer</em><svg class="swash" viewBox="0 0 520 52" aria-hidden="true"><path d="M7 43Q213-12 507 25"/><path d="M43 41Q238 3 461 22" stroke-width="4"/></svg></h1>
 <p>IT undergraduate &amp; developer in Sri Lanka.</p>
@@ -418,8 +510,13 @@ Usable .129 – .190</output></article>
 <path fill="#492235" d="M26 17h1v1h2v-1h1v2h-4z"/>
 <g class="cup"><path fill="#ff8937" d="M16 19h-4v-2H9v5h7z"/><path fill="#ffc570" d="M3 15h9v7h-2v1H5v-2H2v-5h1zm0 2v3h2v-3z" fill-rule="evenodd"/><path fill="#fff0ca" d="M5 16h6v6H5z"/><path fill="#592d32" d="M5 15h6v1H5z"/><path class="steam" fill="#ffeac5" d="M6 13v-2h1V9H6V7h2v3H7v3zm4-2V8h1v3z"/></g>
 <path class="keys" fill="#ffad54" d="M24 24h6v3h-6z"/></g>
-<path fill="#18122c" d="M23 27h9l2-9h17l-3 12H26v-1h-3z"/><path fill="#625579" d="M24 27h8l2-9h17v1H35l-2 9h-9z"/><path fill="#342946" d="M35 19h15l-3 10H33z"/><path fill="#fff4d2" d="M41 22h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/></svg><span>HELLO WORLD</span></div></div><div class="about-copy"><p>I'm studying IT and exploring how software can solve everyday problems. Captain Dreamer is the name I use for my side projects.</p><div class="focus"><div><strong>Software &amp; web</strong><p>JavaScript, practical programming and usable interfaces.</p></div><div><strong>Systems &amp; security</strong><p>Networking, operating systems and cybersecurity fundamentals.</p></div><div><strong>Automation</strong><p>Browser tools, Git and simpler workflows.</p></div></div></div></section>
-<section class="contact reveal" id="contact"><div><span class="label accent">04 / Contact</span><h2>Let's <em>connect.</em></h2><p>Explore my work or get in touch through GitHub.</p></div><div><div class="actions"><a class="btn primary" href="https://github.com/CaptainDreamerDev">GitHub profile ↗</a><button class="btn" id="copy-site" type="button">Copy site link</button></div><p class="copy-status" id="copy-status" role="status"></p></div></section><div aria-hidden="true" class="garland"><b>✽</b><b>✦</b><b>●</b><b>✿</b><b>✳</b><b>◆</b><b>✽</b><b>✦</b><b>●</b><b>✿</b></div></main>
+<path fill="#18122c" d="M23 27h9l2-9h17l-3 12H26v-1h-3z"/><path fill="#625579" d="M24 27h8l2-9h17v1H35l-2 9h-9z"/><path fill="#342946" d="M35 19h15l-3 10H33z"/><path fill="#fff4d2" d="M41 22h1v2h2v1h-2v2h-1v-2h-2v-1h2z"/></svg><span>HELLO WORLD</span></div></div><div class="about-copy"><p>I'm studying IT and exploring how software can solve everyday problems. Captain Dreamer is the name I use for my side projects.</p><div class="focus"><div><svg viewBox="0 0 64 60" aria-hidden="true" fill="none" stroke="#163c27" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M24 15L10 29L24 42M42 15L56 29L42 42M37 9L29 49"/></svg><strong>Software &amp; web</strong><p>JavaScript, practical programming and usable interfaces.</p></div><div><svg viewBox="0 0 64 60" aria-hidden="true" fill="none" stroke="#163c27" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M32 6L53 13V29Q50 44 32 52Q14 44 11 29V13Z" fill="#ffd375"/><path d="M23 28L30 35L42 22"/></svg><strong>Systems &amp; security</strong><p>Networking, operating systems and cybersecurity fundamentals.</p></div><div><svg viewBox="0 0 64 60" aria-hidden="true" fill="none" stroke="#163c27" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"><path d="M29 8V1M9 18H54V49H9ZM3 26V39M60 26V39" fill="#ff9545"/><path d="M22 28V31M41 28V31M25 39Q31 44 38 39"/></svg><strong>Automation</strong><p>Browser tools, Git and simpler workflows.</p></div></div></div></section>
+<section class="contact reveal" id="contact"><div><span class="label accent">04 / Contact</span><h2>Let's <em>connect.</em></h2><p>Explore my work or get in touch through GitHub.</p></div><svg class="post" viewBox="0 0 202 164" fill="#ff8a34" stroke="#113923" stroke-width="4" stroke-linejoin="round" aria-hidden="true">
+<path d="M22 71L104 16L180 71V149H22Z" fill="#e96b26"/>
+<g class="letter"><rect x="42" y="27" width="121" height="97" rx="6" fill="#fff1d8" transform="rotate(6 100 72)"/><path stroke="#c7aa78" d="M59 46l33 4M57 56l28 3"/>
+<path d="M99 89C53 60 93 46 102 67C119 45 147 77 99 89Z" fill="#fa6625"/></g>
+<path d="M22 71L100 116L180 71V149H22Z"/><path d="M22 149L98 99L180 149Z" fill="#ffaf50"/>
+<path d="M12 30v22M1 41h22M179 10v26M166 23h26" stroke="var(--orange)" stroke-linecap="round" class="wink"/></svg><div><div class="actions"><a class="btn primary" href="https://github.com/CaptainDreamerDev">GitHub profile ↗</a><button class="btn" id="copy-site" type="button">Copy site link</button></div><p class="copy-status" id="copy-status" role="status"></p></div></section><div aria-hidden="true" class="garland"><b>✽</b><b>✦</b><b>●</b><b>✿</b><b>✳</b><b>◆</b><b>✽</b><b>✦</b><b>●</b><b>✿</b></div></main>
 <footer class="wrap foot"><span>Captain Dreamer · Sri Lanka</span><span>Personal site / 2026</span><button class="text-btn" id="motion" type="button" aria-pressed="false">Motion on</button><a href="#home">Back to top ↑</a></footer>
 <dialog id="quick-dialog" aria-labelledby="quick-title"><div class="quick-head"><h2 id="quick-title">Go to…</h2><button class="icon-btn" id="quick-close" type="button" aria-label="Close navigation">×</button></div><input id="quick-search" type="search" placeholder="Find a section" aria-label="Find a section"><div id="quick-results"></div><div class="label muted quick-hint">↑ ↓ to move · Enter to open · Esc to close</div></dialog><noscript><style>#theme,#menu,#motion,#refresh,#choose,#copy-list,#reset-files,#copy-site,#quick-open,#export-files{display:none!important}.navlinks{display:flex!important}</style><p class="wrap">Enable JavaScript for the file inspector and live GitHub updates.</p></noscript>
 <script>
@@ -526,5 +623,46 @@ document.querySelectorAll('.website-row').forEach(card=>{
  });
  card.onpointerleave=()=>{poster.style.removeProperty('--turn');poster.style.removeProperty('--lean')}
 })
+})();
+</script><script>
+(()=>{
+ const root=document.documentElement,all=s=>document.querySelectorAll(s),active=()=>root.classList.contains('motion')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const live=new Set();
+ function play(el,frames,duration,delay=0){
+   if(!active()||!el.animate)return;
+   const a=el.animate(frames,{duration,delay,easing:'cubic-bezier(.2,.8,.3,1)',fill:'backwards'});
+   live.add(a);a.onfinish=a.oncancel=()=>live.delete(a);return a;
+ }
+ new MutationObserver(()=>{if(!active())live.forEach(a=>a.cancel())}).observe(root,{attributes:true,attributeFilter:['class']});
+ all('.tags,.focus').forEach(box=>Array.from(box.children).forEach((child,i)=>child.style.setProperty('--lag',i*.09+'s')));
+ if('IntersectionObserver'in window){
+  const observer=new IntersectionObserver(items=>items.forEach(({target,isIntersecting})=>{
+    if(!isIntersecting)return;
+    const nodes=target.querySelectorAll(':scope > .log-row,:scope > .repo-row,:scope > div:not(.poster),:scope > .poster > svg,:scope > b');
+    nodes.forEach((node,i)=>play(node,[{opacity:0,translate:'0 18px',scale:'.95'},{opacity:1,translate:'0 0',scale:'1'}],580,i*65));
+    observer.unobserve(target)
+  }),{threshold:.1});
+  all('.focus,.journal,.website-row,.garland,.trainer,#repos,#commits').forEach(el=>observer.observe(el))
+ }
+ document.addEventListener('click',e=>{
+   const target=e.target.closest('button,summary,.btn,.navlinks a,.focus>div,.poster,.garland b');
+   if(!target||!active()||target.id==='motion')return;
+   const r=target.getBoundingClientRect();
+   if(target.matches('.focus>div,.poster,.garland b'))play(target,[{scale:1},{scale:.95},{scale:1}],390);
+   const x=e.detail?e.clientX:r.left+r.width/2,y=e.detail?e.clientY:r.top+r.height/2;
+   for(let i=0;i<6;i++){
+     const node=document.createElement('i'),angle=i*Math.PI/3+.2,d=35+Math.random()*30;
+     node.textContent=i%2?'✦':'✿';node.setAttribute('aria-hidden','true');
+     node.style.cssText='position:fixed;pointer-events:none;z-index:120;left:'+x+'px;top:'+y+'px;color:'+['#fa7126','#9cb840','#e9a33d'][i%3]+';font:19px/1 system-ui';
+     document.body.appendChild(node);
+     const a=play(node,[{opacity:0,transform:'scale(.3)'},{opacity:1,offset:.24},{opacity:0,transform:'translate('+Math.cos(angle)*d+'px,'+(Math.sin(angle)*d-18)+'px) rotate(115deg) scale(.55)'}],740);
+     if(a)a.finished.then(()=>node.remove(),()=>node.remove());else node.remove()
+   }
+ });
+ document.getElementById('theme').addEventListener('click',()=>{
+  play(document.querySelector('.studio'),[{scale:.94,opacity:.65},{scale:1,opacity:1}],620);
+  play(document.querySelector('.hanging'),[{rotate:'-13deg'},{rotate:'9deg'},{rotate:'0deg'}],1200);
+ });
+ document.getElementById('lab-prefix').addEventListener('change',()=>play(document.getElementById('lab-result'),[{opacity:.3,translate:'0 6px'},{opacity:1,translate:'0 0'}],350));
 })();
 </script></body></html>
