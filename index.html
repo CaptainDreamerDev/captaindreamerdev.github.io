@@ -395,7 +395,7 @@ header{box-shadow:0 1px 0 var(--gridink)}
 .playing #brewSize{transform:scale(.53)}
 #brewMove{transition:transform .6s cubic-bezier(.18,1.42,.35,1)}
 .grabbing #brewMove{transition:none}
-.studio.playing{z-index:3;translate:0 0!important}
+.studio.playing{z-index:3;transition:none;translate:0 0!important}
 .playing .garden{opacity:.58;translate:none!important}
 .garden{transition:opacity .4s,translate .4s}
 #beans{display:none;pointer-events:none}
@@ -414,7 +414,7 @@ header{box-shadow:0 1px 0 var(--gridink)}
 .brewBar #brewScore strong{color:var(--accent)}
 .brewBar #brewPlay svg{width:22px;height:20px}
 .brewHint{position:absolute;bottom:100%;margin:0 0 9px;color:var(--text);background:var(--panel);padding:4px 11px;border-radius:14px;font:700 12px var(--sans)}
-@media(max-width:760px){.studio{margin-bottom:36px}.brewBar{bottom:-22px}.brewBar button,.brewBar output{font-size:13px;padding:9px 12px}.brewBar{gap:6px}.brewHint{font-size:11px}.studio.playing{margin-top:20px}}
+@media(max-width:760px){.studio{margin-bottom:36px}.brewBar{bottom:-22px}.brewBar button,.brewBar output{font-size:13px;padding:9px 12px}.brewBar{gap:6px}.brewHint{font-size:11px}.studio.playing{margin-top:14px}}
 @media(min-width:761px) and (max-width:1050px){.brewBar{bottom:-7%}}
 @media(min-width:1051px){.hero{min-height:max(min(53vw,744px),min(calc(100svh - 140px),915px))}}
 </style></head><body>
@@ -752,7 +752,15 @@ document.querySelectorAll('.website-row').forEach(card=>{
    });
    if(count===3)finish(true)
  }
- play.onclick=start;stop.onclick=()=>finish(false);
+ play.onclick=()=>{
+   start();
+   const top=svg.getBoundingClientRect().top,bar=stop.getBoundingClientRect().bottom;
+   const margin=document.querySelector('header').getBoundingClientRect().height+12;
+   if(top<margin||bar>innerHeight-10){
+     const center=top-(margin+Math.max(0,innerHeight-margin-(bar-top))/2);
+     window.scrollBy({top:center,behavior:'instant'});
+   }
+ };stop.onclick=()=>finish(false);
  buddy.addEventListener('pointerdown',e=>{
    if(!e.isPrimary||e.button!==0||drag)return;
    blockClick=false;
