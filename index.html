@@ -384,6 +384,39 @@ header{box-shadow:0 1px 0 var(--gridink)}
 @media(max-width:1000px){.focus{grid-template-columns:1fr}.focus svg{float:left;margin:0 18px 6px 0}.post{display:none}.hanging{right:-2%;width:90px}}
 @media(max-width:760px){.hanging{right:-4%;width:min(16vw,80px)}.hero:before{background:radial-gradient(ellipse at 51% 79%,var(--cafehalo),transparent 55%)}#contact{flex-direction:column;align-items:flex-start}#contact h2{max-width:78%}.post{display:block;position:absolute;right:4%;top:18px;width:22%;min-width:62px}.journal{grid-template-columns:1fr}.notes-list details{padding-inline:6px}.studio{margin-top:14px}.section-head p{max-width:96%}}
 @media(max-width:480px){#theme{width:40px}#theme svg{left:4px;width:16px}#theme .moon{transform:translateX(15px)}.hero h1{font-size:18vw}.hanging{top:-4px;width:14vw}.hero{padding-top:64px}#contact .btn{padding:10px;font-size:12px}.focus p{font-size:13px}.log-row{grid-template-columns:65px 1fr}}
+</style><style>
+#buddy{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#buddy:hover{scale:1}
+#buddy .octopus{touch-action:pan-y}
+#buddy .oHead,.playing #buddy,.playing #buddy .octopus{touch-action:none}
+#buddy.grabbing{cursor:grabbing}
+.playing #buddy #speech{display:none}
+#brewSize{transform-origin:768px 220px;transition:transform .38s cubic-bezier(.16,.9,.35,1.18)}
+.playing #brewSize{transform:scale(.53)}
+#brewMove{transition:transform .6s cubic-bezier(.18,1.42,.35,1)}
+.grabbing #brewMove{transition:none}
+.studio.playing{z-index:3;translate:0 0!important}
+.playing .garden{opacity:.58;translate:none!important}
+.garden{transition:opacity .4s,translate .4s}
+#beans{display:none;pointer-events:none}
+.playing #beans{display:inline}
+.beanArt{animation:beanDrift 1.8s ease-in-out infinite alternate}
+.beanArt circle{stroke-dasharray:4 7}
+.beanCaught{visibility:hidden}
+@keyframes beanDrift{to{transform:translateY(-6px) rotate(9deg)}}
+.brewBar{position:absolute;bottom:1.4%;left:50%;translate:-50% 0;display:flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;z-index:4}
+.brewBar button,.brewBar output{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;min-height:40px;color:var(--text);border:1.5px solid var(--text);border-radius:50px;background:var(--panel);font:700 14px/1.25 var(--sans);box-shadow:0 3px 0 var(--text)}
+.brewBar button{cursor:pointer;transition:transform .2s}
+.brewBar button:hover{transform:translateY(-2px)}
+.brewBar button:active{transform:translateY(2px)}
+.brewBar [hidden]{display:none!important}
+.brewBar #brewStop{width:40px;padding:0;font-size:21px}
+.brewBar #brewScore strong{color:var(--accent)}
+.brewBar #brewPlay svg{width:22px;height:20px}
+.brewHint{position:absolute;bottom:100%;margin:0 0 9px;color:var(--text);background:var(--panel);padding:4px 11px;border-radius:14px;font:700 12px var(--sans)}
+@media(max-width:760px){.studio{margin-bottom:36px}.brewBar{bottom:-22px}.brewBar button,.brewBar output{font-size:13px;padding:9px 12px}.brewBar{gap:6px}.brewHint{font-size:11px}.studio.playing{margin-top:20px}}
+@media(min-width:761px) and (max-width:1050px){.brewBar{bottom:-7%}}
+@media(min-width:1051px){.hero{min-height:max(min(53vw,744px),min(calc(100svh - 140px),915px))}}
 </style></head><body>
 <a href="#main" class="skip">Skip to content</a><div class="progress" id="progress" aria-hidden="true"></div>
 <header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#home"><span class="brandmark" aria-hidden="true">✦</span>Captain Dreamer</a><div class="navlinks" id="nav"><a href="#work">Work</a><a href="#tools">Tools</a><a href="#lab">Lab</a><a href="#journal">Updates</a><a href="#about">About</a><a href="#contact">Contact</a></div><div class="nav-end"><button class="icon-btn" id="theme" type="button" aria-label="Switch to light theme" title="Day / Night"><svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M10 2A10 10 0 1022 15A10 10 0 0110 2Z"/></svg><svg class="day" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button class="btn small menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><a class="btn small github-link" href="https://github.com/CaptainDreamerDev">GitHub ↗</a></div></nav></header>
@@ -416,7 +449,7 @@ header{box-shadow:0 1px 0 var(--gridink)}
 <pattern id="speckle" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".82" fill="#873313" stroke="none"/></pattern>
 <g id="sucker" stroke="#ffce83" fill="#ff8e37" stroke-width="5"><circle r="7"/></g>
 </defs>
-<ellipse cx="737" cy="427" rx="188" ry="18" fill="#86351e" opacity=".23" stroke="none"/>
+<g id="beans"><g transform="translate(602 166)" data-x="-166" data-y="-54"><g class="beanArt" style="animation-delay:-0s"><circle r="35" fill="#fff0c7" stroke="#ef7427" stroke-width="3"/><g transform="rotate(35)"><ellipse rx="15" ry="23" fill="#95421e" stroke="#432515" stroke-width="3"/><path d="M0-20C-15-6 15 6 0 20" fill="none" stroke="#ffd28a" stroke-width="4"/></g></g></g><g transform="translate(774 115)" data-x="6" data-y="-105"><g class="beanArt" style="animation-delay:-0.7s"><circle r="35" fill="#fff0c7" stroke="#ef7427" stroke-width="3"/><g transform="rotate(35)"><ellipse rx="15" ry="23" fill="#95421e" stroke="#432515" stroke-width="3"/><path d="M0-20C-15-6 15 6 0 20" fill="none" stroke="#ffd28a" stroke-width="4"/></g></g></g><g transform="translate(914 272)" data-x="146" data-y="52"><g class="beanArt" style="animation-delay:-1.4s"><circle r="35" fill="#fff0c7" stroke="#ef7427" stroke-width="3"/><g transform="rotate(35)"><ellipse rx="15" ry="23" fill="#95421e" stroke="#432515" stroke-width="3"/><path d="M0-20C-15-6 15 6 0 20" fill="none" stroke="#ffd28a" stroke-width="4"/></g></g></g></g><g id="brewMove"><g id="brewSize"><ellipse cx="737" cy="427" rx="188" ry="18" fill="#86351e" opacity=".23" stroke="none"/>
 <g class="oWave">
 <path d="M769 315Q828 347 850 304C883 250 954 318 925 371Q910 400 880 388L816 372Z" fill="url(#tangerine)"/>
 <path d="M816 349Q854 358 872 323Q893 302 906 343Q916 374 886 381" stroke="#f05216" stroke-width="15" fill="none"/>
@@ -459,7 +492,11 @@ header{box-shadow:0 1px 0 var(--gridink)}
 <path d="M529 335L670 340Q675 340 676 348L701 448" stroke="#ffedc7" opacity=".8" fill="none" stroke-width="3"/>
 <path d="M529 335L670 340L697 447L557 442Z" fill="url(#speckle)" opacity=".4" stroke="none"/>
 <path d="M594 381L582 392L598 401M628 381L643 391L632 401M614 376L607 406" stroke="#fff1d0" stroke-width="6" fill="none"/>
-</svg></button></div><div class="flight"><a href="#work"><i></i> Scroll to explore</a><button id="quick-open" class="quick-link">Quick navigation <kbd>Ctrl K</kbd></button><span id="local-clock">Sri Lanka</span></div>
+</g></g></svg></button><div class="brewBar">
+<button type="button" id="brewPlay" aria-describedby="brewGuide"><svg viewBox="0 0 32 26" fill="#fd8032" stroke="#153b24" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H22Q27 4 29 14L30 20Q29 26 24 22L20 18H12L8 22Q2 26 2 20L3 14Q5 4 10 4Z"/><path d="M7 12h8M11 8v8M20 12h2M24 9h2"/></svg><span>Play Bean Catch</span></button>
+<output hidden id="brewScore" aria-live="polite"></output>
+<button type="button" id="brewStop" aria-label="Close game" hidden>×</button>
+<span class="brewHint" id="brewGuide" hidden>Drag the octopus or use arrow keys</span></div></div><div class="flight"><a href="#work"><i></i> Scroll to explore</a><button id="quick-open" class="quick-link">Quick navigation <kbd>Ctrl K</kbd></button><span id="local-clock">Sri Lanka</span></div>
 </section>
 <div class="belt" aria-hidden="true"><div><span>JavaScript<b>✦</b></span><span>Python<b>✦</b></span><span>Java<b>✦</b></span><span>Networking<b>✦</b></span><span>Browser extensions<b>✦</b></span><span>Git<b>✦</b></span><span>Cybersecurity<b>✦</b></span><span>Web development<b>✦</b></span><span>JavaScript<b>✦</b></span><span>Python<b>✦</b></span><span>Java<b>✦</b></span><span>Networking<b>✦</b></span><span>Browser extensions<b>✦</b></span><span>Git<b>✦</b></span><span>Cybersecurity<b>✦</b></span><span>Web development<b>✦</b></span></div></div><div class="strip"><span id="last-build">Checking latest portfolio update…</span><a href="https://github.com/CaptainDreamerDev/captaindreamerdev.github.io">Website source ↗</a></div>
 <section class="section" id="work"><div class="section-head reveal"><div><span class="label accent">01 / Projects</span><h2>Selected <em>work.</em></h2></div><p>Open-source projects and interactive tools. <a class="text-btn" href="#trainer">Try the trainer demo ↓</a></p></div><article class="feature-work reveal" id="tools"><div class="feature-info"><span class="label muted">01 / Browser tools</span><h3>File<br>Inspector<span class="name-dot">.</span></h3><p>A local web utility for exploring file metadata. It grew out of experiments with making crowded file lists easier to navigate.</p><div class="tags"><span class="tag">JavaScript</span><span class="tag">File API</span><span class="tag">Local processing</span></div><details class="case-note"><summary>Project notes</summary><p>The related browser extension is still a prototype. This is a separate, usable web utility: it reads names, types and sizes, without reading file contents or uploading files.</p></details><div class="feature-bottom-note label">TRY IT → YOUR FILES STAY LOCAL</div></div><div class="feature-tool"><div class="tool-frame-top"><span><i></i><i></i><i></i></span><span class="label">Local workspace / File inspector</span><span class="label tool-live">Interactive</span></div><div class="tool-card"><div class="tool-top"><strong>File inspector</strong><span class="label muted" id="file-mode">Sample data</span></div><div class="drop" id="drop"><p>Drag files here, or choose files from your device.</p><input type="file" id="picker" multiple hidden><button class="btn small" id="choose" type="button">Choose files</button></div><div class="filters"><input id="file-search" type="search" placeholder="Search file names…" aria-label="Search files"><select id="file-sort" aria-label="Sort files"><option value="default">Original order</option><option value="name">Name A–Z</option><option value="small">Smallest first</option><option value="large">Largest first</option></select></div><div class="file-list" id="file-list" aria-live="polite"></div><div class="tool-bottom"><span class="tool-status" id="file-status" role="status"></span><div class="actions"><button class="text-btn" type="button" id="copy-list">Copy list</button><button class="text-btn" type="button" id="export-files">Export CSV</button><button class="text-btn" type="button" id="reset-files">Reset</button></div></div></div></div></article><div class="projects-grid"><article class="website-row reveal" data-icon="✦" style="--shine:#239bd536"><div class="poster" aria-hidden="true" style="--glow:#9857fc"><svg viewBox="0 0 360 185" overflow="visible"><defs><linearGradient id="g0" x2=".7" y2="1"><stop stop-color="white" stop-opacity=".67"/><stop offset=".52" stop-color="#9857fc" stop-opacity=".85"/><stop offset="1" stop-color="#210e41" stop-opacity=".65"/></linearGradient></defs><g class="lift"><g transform="rotate(-9 180 92)"><rect x="60" y="24" width="166" height="118" rx="14" fill="url(#g0)" stroke="#fcdeff"/><rect x="95" y="32" width="166" height="118" rx="14" fill="url(#g0)" stroke="#fcdeff"/><rect x="130" y="40" width="166" height="118" rx="14" fill="url(#g0)" stroke="#fcdeff"/><path d="M130 78H296" stroke="#fff9"/><text x="213" y="127" text-anchor="middle" font-size="45" font-family="Nunito" font-weight="700" fill="white">&lt;/&gt;</text></g></g></svg></div><div><span class="label muted">02 / Web development</span><h3>Personal website.</h3><p>A responsive portfolio, local browser utilities and live public development data.</p></div><div class="tags"><span class="tag">HTML / CSS</span><span class="tag">JavaScript</span><span class="tag">REST API</span></div><a class="btn" href="https://github.com/CaptainDreamerDev/captaindreamerdev.github.io">View source ↗</a></article><article class="website-row reveal" data-icon="◉" style="--shine:#ef865329"><div class="poster" aria-hidden="true" style="--glow:#177677"><svg viewBox="0 0 360 185" overflow="visible"><defs><linearGradient id="g1" x2=".7" y2="1"><stop stop-color="white" stop-opacity=".67"/><stop offset=".52" stop-color="#177677" stop-opacity=".85"/><stop offset="1" stop-color="#210e41" stop-opacity=".65"/></linearGradient></defs><g class="lift"><g stroke="#83fff2" fill="none"><ellipse cx="180" cy="92" rx="139" ry="43" transform="rotate(-18 180 92)"/><circle cx="180" cy="92" r="73" fill="url(#g1)"/><ellipse cx="180" cy="92" rx="36" ry="73"/><ellipse cx="180" cy="92" rx="73" ry="30"/><path d="M39 56L180 92 304 48 292 137 180 92 82 140Z" class="dash" stroke-width="3"/></g><circle cx="39" cy="56" r="7" fill="#c1ffef"/><circle cx="180" cy="92" r="7" fill="#c1ffef"/><circle cx="304" cy="48" r="7" fill="#c1ffef"/><circle cx="292" cy="137" r="7" fill="#c1ffef"/><circle cx="82" cy="140" r="7" fill="#c1ffef"/></g></svg></div><div><span class="label muted">03 / Networking lab</span><h3>SubnetLab.</h3><p>Split 192.0.2.0/24 into equal networks. Find the subnet containing 192.0.2.130 and see how many hosts it supports.</p><a class="text-btn" href="https://github.com/CaptainDreamerDev/SubnetLab">Python labs ↗</a></div><label>Prefix length <select class="btn" id="lab-prefix" style="background:var(--panel);color:var(--text)"><option value="25" >/25</option><option value="26" selected>/26</option><option value="27" >/27</option><option value="28" >/28</option><option value="29" >/29</option><option value="30" >/30</option></select></label><output id="lab-result" aria-live="polite" style="white-space:pre-line">4 networks · 62 hosts each
@@ -664,5 +701,91 @@ document.querySelectorAll('.website-row').forEach(card=>{
   play(document.querySelector('.hanging'),[{rotate:'-13deg'},{rotate:'9deg'},{rotate:'0deg'}],1200);
  });
  document.getElementById('lab-prefix').addEventListener('change',()=>play(document.getElementById('lab-result'),[{opacity:.3,translate:'0 6px'},{opacity:1,translate:'0 0'}],350));
+})();
+</script><script>
+(()=>{
+ const by=id=>document.getElementById(id),buddy=by('buddy'),scene=buddy.closest('.studio'),svg=buddy.querySelector('svg'),actor=by('brewMove'),play=by('brewPlay'),stop=by('brewStop'),score=by('brewScore'),hint=by('brewGuide'),beans=[...by('beans').children];
+ let running=false,drag=null,done=false,count=0,x=0,y=0,blockClick=false;
+ function release(){
+   if(drag && buddy.hasPointerCapture(drag.id))buddy.releasePointerCapture(drag.id);
+   drag=null;buddy.classList.remove('grabbing')
+ }
+ function home(){
+   x=y=0;actor.style.transform='';buddy.classList.remove('grabbing')
+ }
+ function update(){
+   score.innerHTML='<strong>'+count+' / 3</strong> beans';
+ }
+ function start(){
+   done=false;running=true;count=0;home();beans.forEach(n=>n.classList.remove('beanCaught'));
+   scene.classList.add('playing');play.hidden=true;stop.hidden=score.hidden=hint.hidden=false;
+   by('speech').textContent='';buddy.setAttribute('aria-label','Catch three beans. Drag or use the arrow keys. Escape to exit.');
+   update();buddy.focus({preventScroll:true})
+ }
+ function finish(won){
+   running=false;done=won;release();home();scene.classList.remove('playing');
+   hint.hidden=true;score.hidden=stop.hidden=!won;play.hidden=false;
+   play.querySelector('span').textContent=won?'Play again':'Play Bean Catch';
+   buddy.setAttribute('aria-label','Say hello to the coffee-loving octopus');
+   if(won){
+     score.textContent='3/3 · Coffee ready!';
+     buddy.classList.remove('cheers');void buddy.offsetWidth;buddy.classList.add('cheers');
+     if(document.documentElement.classList.contains('motion')){
+       const r=buddy.getBoundingClientRect();
+       for(let i=0;i<15;i++){
+         const p=document.createElement('span');p.textContent=i%2?'✦':'✿';p.setAttribute('aria-hidden','true');
+         p.style.cssText='position:fixed;pointer-events:none;z-index:110;left:'+(r.left+r.width*.58)+'px;top:'+(r.top+r.height*.38)+'px;font-size:24px;color:'+['#f97828','#e2b13c','#84b03c'][i%3];
+         document.body.append(p);
+         const a=i*2*Math.PI/15,d=r.width*(.34+Math.random()*.24);
+         const burst=p.animate([{transform:'scale(0)'},{opacity:1,offset:.45},{opacity:0,transform:'translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d+'px) rotate(180deg)'}],{duration:950,easing:'ease-out'});
+         burst.onfinish=burst.oncancel=()=>p.remove()
+       }
+     }
+   }else{play.focus({preventScroll:true})}
+ }
+ function move(nx,ny){
+   x=Math.max(-192,Math.min(162,nx));y=Math.max(-116,Math.min(90,ny));
+   actor.style.transform='translate('+x+'px,'+y+'px)';
+   beans.forEach(n=>{
+     if(n.classList.contains('beanCaught')||Math.hypot(x-Number(n.dataset.x),y-Number(n.dataset.y))>58)return;
+     n.classList.add('beanCaught');count++;update()
+   });
+   if(count===3)finish(true)
+ }
+ play.onclick=start;stop.onclick=()=>finish(false);
+ buddy.addEventListener('pointerdown',e=>{
+   if(!e.isPrimary||e.button!==0||drag)return;
+   blockClick=false;
+   const r=svg.getBoundingClientRect();
+   drag={id:e.pointerId,px:e.clientX,py:e.clientY,x,y,k:470/r.width,moved:false};
+   buddy.setPointerCapture(e.pointerId)
+ });
+ buddy.addEventListener('pointermove',e=>{
+   if(!drag||drag.id!==e.pointerId)return;
+   const dx=e.clientX-drag.px,dy=e.clientY-drag.py;
+   if(!drag.moved){
+     if(Math.hypot(dx,dy)<6)return;
+     if(!running)start();
+     drag.moved=true;blockClick=true;buddy.classList.add('grabbing')
+   }
+   move(drag.x+dx*drag.k,drag.y+dy*drag.k)
+ });
+ function end(e){
+   if(!drag||drag.id!==e.pointerId)return;
+   const moved=drag.moved;release();if(moved)home()
+ }
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])buddy.addEventListener(name,end);
+ buddy.addEventListener('click',e=>{
+   if((blockClick&&e.detail)||running){e.stopImmediatePropagation();e.preventDefault()}
+   blockClick=false
+ },true);
+ const dirs={ArrowLeft:[-22,0],ArrowRight:[22,0],ArrowUp:[0,-22],ArrowDown:[0,22]};
+ buddy.addEventListener('keydown',e=>{
+   const dir=dirs[e.key];if(!dir||drag||done)return;
+   e.preventDefault();if(!running)start();
+   buddy.classList.add('grabbing');move(x+dir[0],y+dir[1])
+ });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(running||done)&&!document.querySelector('dialog[open]'))finish(false)});
+ window.addEventListener('blur',()=>{if(drag){release();home()}})
 })();
 </script></body></html>
