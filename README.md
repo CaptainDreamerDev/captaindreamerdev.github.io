@@ -1,20 +1,19 @@
-# Captain Dreamer — Work & Notes
+# Captain Dreamer
 
-A personal developer portfolio with responsive layouts, dark/light appearance, accessible motion controls, project notes, a local-only file inspector, and a live public GitHub development journal.
+[Portfolio](https://captaindreamerdev.github.io/) · [File Inspector](https://captaindreamerdev.github.io/#tools) · [Side projects](https://captaindreamerdev.github.io/#lab)
 
-## Features
+A static site for my browser extensions, networking labs and Java projects. Try a subnet calculation, inspect a file list or play Bean Catch with the octopus.
 
-- Inspect local file names, MIME types and sizes without uploading or reading file contents.
-- Search, sort, copy names and copy visible file lists; sample data and reset included.
-- Retrieve recent public website commits and other public non-archived repositories; show cached data when the API is unavailable.
-- Respect reduced-motion preferences and save theme/motion preferences locally.
+## Run locally
 
-## Architecture
+From the repository root, run `python -m http.server 8000` and open [localhost:8000](http://localhost:8000).
 
-The active frontend is self-contained in `index.html` (HTML, CSS, JavaScript), hosted on GitHub Pages. GitHub REST API provides public repository and commit data. `app.js` is retained from an older version and is not loaded by the current page.
+The active page lives in `index.html`. It includes the styles, scripts, SVG illustrations and Manrope fonts. The font license is embedded with the font declarations. No build step is required.
 
-The optional Cloudflare Worker in `backend/` provides a read-only public repository endpoint. To use it, deploy with `npx wrangler login` and `npx wrangler deploy` in the backend directory, then set `apiBase` in `config.json` to its HTTPS workers.dev origin. The frontend falls back to GitHub directly. Commit history uses the GitHub API. The Worker is not deployed by GitHub Pages. No database, authentication, visitor tracking or file uploads are configured.
+## Data and controls
 
-## Preview and testing
+- File Inspector uses file names, types and sizes locally. It exports the visible list as CSV.
+- The development log reads public GitHub data and caches recent results. Theme and motion preferences stay in the browser.
+- Press Ctrl K or ⌘ K for navigation. Use the arrow keys to move the octopus in Bean Catch and Escape to exit.
 
-Run `python -m http.server 8000` from the repository root and open http://localhost:8000. JavaScript syntax, element references, and simulated DOM tests for search, sorting, file selection, copy, reset, theme switching and public API rendering have passed. Actual browser rendering, live API calls from the published page and Worker deployment still require verification.
+The optional repository proxy in `backend/` runs separately from GitHub Pages. Set `apiBase` in `config.json` to its deployed HTTPS origin to enable it. Commit history comes directly from GitHub.
